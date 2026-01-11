@@ -9,7 +9,10 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "This app needs full access to your photos to backup URIs to secure cloud storage."
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -19,7 +22,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "permissions": ["READ_MEDIA_IMAGES"],
+      "blockedPermissions": ["RECORD_AUDIO", "READ_MEDIA_AUDIO"]
     },
     "web": {
       "output": "static",
@@ -27,6 +32,15 @@
     },
     "plugins": [
       "expo-router",
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "This app needs full access to your photos to backup URIs.",
+          "savePhotosPermission": "Allow this app to save photos if needed (optional).",
+          "isAccessMediaLocationEnabled": false,
+          "mediaTypes": ["photo"]
+        }
+      ],
       [
         "expo-splash-screen",
         {

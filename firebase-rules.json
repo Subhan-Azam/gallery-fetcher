@@ -1,0 +1,15 @@
+{
+  "rules": {
+    "users": {
+      "$userId": {
+        ".read": "$userId === auth.uid",
+        ".write": "$userId === auth.uid",
+        "photoUris": {
+          "$photoId": {
+            ".validate": "newData.hasChildren(['id', 'uri', 'timestamp'])"
+          }
+        }
+      }
+    }
+  }
+}
